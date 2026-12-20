@@ -14,3 +14,11 @@ class ProductManager:
         for product in self.products:
             total_value += product.price * product.quantity
         return total_value
+  
+    def remove_product(self, name):
+        for product in self.products:
+            if product.name == name:
+                self.products.remove(product)
+                return True
+        return False
+    
