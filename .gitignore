@@ -1,0 +1,8 @@
+config.json
+*.png
+*.jpg
+*.jpeg
+*.webp
+screenshots/
+__pycache__/
+*.pyc
