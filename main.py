@@ -1,8 +1,11 @@
+import random
 from product import Product
 from product_manager import ProductManager
+from cart import Cart
 
 def main():
     product_manager = ProductManager()
+    cart = Cart()
 
     product1 = Product("Laptop", 999, 12)
     product2 = Product("Mouse", 29.99, 7)
@@ -14,6 +17,11 @@ def main():
     product_manager.add_product(product3)
     product_manager.add_product(product4)
 
+    for product in random.sample(product_manager.products, 3):
+        cart.add_item(product, 1)
+
+    cart.display_cart()
+    print(f"Total cart value: ${cart.calculate_total():.2f}")
 
 if __name__ == "__main__":
     main()
